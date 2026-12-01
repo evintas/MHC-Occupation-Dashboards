@@ -1,0 +1,234 @@
+
+{
+  "id": "counselors",
+  "occupation": "Counselors",
+  "title": "Michigan Counselors: Workforce Dashboard",
+  "sourceUrl": "https://www.mhc.org/counselors",
+  "dataYear": 2025,
+
+  "employment": {
+    "currentYear": 2025,
+    "current": 16520,
+    "projectedYear": 2035,
+    "projected": 18062,
+    "growthPercent": 9,
+    "peoplePerIcon": 2000
+  },
+
+  "workforceIndex": {
+    "year": 2026,
+    "rank": 35,
+    "totalOccupations": 36
+  },
+
+  "wages": {
+    "unit": "hourly",
+    "annualHours": 2080,
+    "percentiles": {
+      "10": 17.19,
+      "25": 19.37,
+      "50": 24.73,
+      "75": 29.96,
+      "90": 38.49
+    }
+  },
+
+  "demographics": {
+    "sex": {
+      "female": 74,
+      "male": 26,
+      "healthcareFemale": 81,
+      "healthcareMale": 19,
+      "note": "Counselors are 74% female and 26% male, 7 percentage points less female than the healthcare average."
+    },
+    "race": [
+      {
+        "name": "White",
+        "percent": 70
+      },
+      {
+        "name": "Black or African American",
+        "percent": 21,
+        "healthcareAverage": 17
+      },
+      {
+        "name": "Hispanic",
+        "percent": 4
+      },
+      {
+        "name": "Two or More Races",
+        "percent": 3
+      },
+      {
+        "name": "Asian",
+        "percent": 2
+      },
+      {
+        "name": "Native Hawaiian or Pacific Islander",
+        "percent": 0
+      },
+      {
+        "name": "American Indian or Alaskan Native",
+        "percent": 0
+      }
+    ],
+    "raceNote": "70% of counselors are White and 21% are Black or African American. The black tick marks the 17% healthcare average for Black or African American workers, so counselors are 4 percentage points higher. Figures are rounded, so 0% means less than half of 1%."
+  },
+
+  "jobTitles": [
+    "Licensed Medical Social Workers",
+    "Mental Health Therapists",
+    "Licensed Professional Counselors",
+    "Child and Adolescent Therapists",
+    "Qualified Mental Health Professionals",
+    "Mental Health Professionals",
+    "Behavioral Health Specialists",
+    "Counselors",
+    "Behavioral Health Counselors",
+    "Substance Use Disorder Counselors"
+  ],
+
+  "jobLocations": {
+    "note": "Job postings are mostly in the southern half of the state. These three cities have the most unique postings.",
+    "cities": [
+      {
+        "name": "Detroit",
+        "x": 382.3,
+        "y": 423.4,
+        "labelOffsetX": 0,
+        "labelOffsetY": 28,
+        "textAnchor": "middle"
+      },
+      {
+        "name": "Lansing",
+        "x": 305.9,
+        "y": 395,
+        "labelOffsetX": 0,
+        "labelOffsetY": 28,
+        "textAnchor": "middle"
+      },
+      {
+        "name": "Grand Rapids",
+        "x": 249.6,
+        "y": 378.6,
+        "labelOffsetX": -15,
+        "labelOffsetY": -9,
+        "textAnchor": "end"
+      }
+    ]
+  },
+
+  "jobDemand": {
+    "note": "Demand has stayed fairly consistent.",
+    "monthlyPostings": [
+      ["2022-01", 201],
+      ["2022-02", 222],
+      ["2022-03", 231],
+      ["2022-04", 215],
+      ["2022-05", 255],
+      ["2022-06", 195],
+      ["2022-07", 214],
+      ["2022-08", 198],
+      ["2022-09", 190],
+      ["2022-10", 253],
+      ["2022-11", 214],
+      ["2022-12", 255],
+      ["2023-01", 223],
+      ["2023-02", 260],
+      ["2023-03", 240],
+      ["2023-04", 205],
+      ["2023-05", 203],
+      ["2023-06", 240],
+      ["2023-07", 204],
+      ["2023-08", 310],
+      ["2023-09", 182],
+      ["2023-10", 177],
+      ["2023-11", 162],
+      ["2023-12", 224],
+      ["2024-01", 178],
+      ["2024-02", 208],
+      ["2024-03", 256],
+      ["2024-04", 170],
+      ["2024-05", 262],
+      ["2024-06", 246],
+      ["2024-07", 252],
+      ["2024-08", 234],
+      ["2024-09", 229],
+      ["2024-10", 242],
+      ["2024-11", 268],
+      ["2024-12", 203],
+      ["2025-01", 221],
+      ["2025-02", 247]
+    ]
+  },
+
+  "careerPathways": {
+    "heading": "Path to licensure in Michigan",
+    "referenceName": "LARA",
+    "referenceUrl": "https://www.michigan.gov/lara/bureau-list/bpl/health/hp-lic-health-prof/counseling",
+    "pathways": [
+      {
+        "name": "Professional Counselor (LPC)",
+        "steps": [
+          "Complete a master's counseling program accredited by CACREP",
+          "Accrue 3,000 hours of post-degree supervised work",
+          "Pass one of three national exams: National Counselor, CRCC, or National Clinical Mental Health Counseling",
+          "Apply for licensure through LARA"
+        ]
+      },
+      {
+        "name": "Marriage & Family Therapist (LMFT)",
+        "steps": [
+          "Complete a state-approved or COAMFTE-accredited master's or doctoral program",
+          "Master's-trained applicants: accrue 1,000 post-degree supervised hours",
+          "Pass the National Marital and Family Therapy exam",
+          "Apply for licensure through LARA"
+        ]
+      },
+      {
+        "name": "School Counselor",
+        "steps": [
+          "Complete a state-approved school counseling program",
+          "Complete a 600-hour practicum, 300 of them in a school",
+          "Pass the Michigan Test for Teacher Certification School Counselor exam",
+          "Apply for licensure through MDE"
+        ]
+      }
+    ]
+  },
+
+  "upskilling": [
+    {
+      "name": "Addiction Services Certifications",
+      "organization": "Michigan Certification Board for Addiction Professionals",
+      "url": "https://mcbap.com/mcbap-certifications/"
+    },
+    {
+      "name": "Behavior Analysis Certifications",
+      "organization": "Behavior Analyst Certification Board",
+      "url": "https://www.bacb.com/"
+    },
+    {
+      "name": "National Counselor Certification",
+      "organization": "National Board for Certified Counselors",
+      "url": "https://nbcc.org/certification"
+    }
+  ],
+
+  "relatedOccupations": [
+    {
+      "name": "Community Health Workers",
+      "url": "https://www.mhc.org/chws"
+    },
+    {
+      "name": "Psychologists",
+      "url": "https://www.mhc.org/psychologists"
+    },
+    {
+      "name": "Social Workers",
+      "url": "https://www.mhc.org/social-workers"
+    }
+  ],
+
+  "footerNote": "This group combines Marriage & Family Therapists, Rehabilitation Counselors, and Substance Abuse, Behavior Disorder & Mental Health Counselors. It leaves out School Counselors. Annual wages are estimates: hourly wage × 2,080 hours."
+}

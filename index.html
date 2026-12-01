@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700&display=swap">
+<title>Michigan Counselors Workforce Dashboard</title>
+<style>
+:root{--bg:#f3f5f5;--card:#fff;--ink:#14202b;--mute:#5f6b6b;--line:#E3E6E6;--brand:#3399FF;--brand2:#e6f2ff;--warm:#003C82;--hd:#003C82;--onwarm:#fff;--track:#E3E6E6;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f1517;--card:#182022;--ink:#eef2f2;--mute:#a9b3b3;--line:#2c3636;--brand:#3399FF;--brand2:#12304f;--warm:#C8CDCD;--hd:#eef2f2;--onwarm:#003C82;--track:#2c3636;color-scheme:dark}}
+*{box-sizing:border-box}html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:500 15px/1.55 Gilroy,Montserrat,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;letter-spacing:.005em;border-top:6px solid var(--brand)}
+main{max-width:1060px;margin:0 auto;padding:18px 16px 48px}
+h1{font-size:26px;margin:0}h2{font-size:15px;margin:0 0 10px}
+a{color:var(--brand)}.sub{color:var(--mute);margin:4px 0 16px}.muted{color:var(--mute);font-size:13px}
+.grid{display:grid;gap:12px;margin-bottom:12px}.k{grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}.two{grid-template-columns:repeat(auto-fit,minmax(310px,1fr))}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+.kpi b{display:block;font-size:28px;line-height:1.15}.kpi span{font-size:13px;color:var(--mute)}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:8px;overflow:hidden}
+button{font:inherit;font-size:13px;cursor:pointer;color:var(--ink);background:var(--card);border:0;padding:6px 12px}
+.seg button.on,.chips button.on,.tabs button.on{background:var(--brand);color:#fff}
+.head{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px}.head h2{margin:0}
+.bar{margin:0 0 9px;cursor:default}.bar .t{display:flex;justify-content:space-between;font-size:13px;margin-bottom:3px}
+.track{height:12px;border-radius:6px;background:var(--track);overflow:hidden;display:flex}.track i{display:block;height:100%;transition:width .3s}
+.bar:hover .track i,.bar.hl .track i{filter:brightness(1.15)}
+.chips,.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}.chips button,.tabs button{border:1px solid var(--line);border-radius:99px}
+.tag{display:inline-block;font-size:12.5px;padding:3px 10px;border-radius:99px;background:var(--brand2);margin:0 5px 5px 0}
+ol{margin:0;padding-left:22px}ol li,ul li{margin-bottom:6px}ul{padding-left:18px;margin:0}
+.step{display:flex;gap:10px;margin-bottom:8px;cursor:pointer}.step b{flex:none;width:24px;height:24px;border-radius:50%;background:var(--brand2);display:grid;place-items:center;font-size:12px}.step.done b{background:var(--brand);color:#fff}.step.done span{color:var(--mute);text-decoration:line-through}
+.ini{border-top:1px solid var(--line);padding:10px 0}.ini:first-child{border-top:0;padding-top:0}.ini b{display:block}
+.scale{position:relative;height:12px;border-radius:6px;background:linear-gradient(90deg,#3399FF,#C8CDCD,#E52E5A);margin:18px 0 4px}.scale i{position:absolute;top:-6px;width:4px;height:24px;border-radius:2px;background:var(--ink)}
+.row{display:flex;justify-content:space-between}
+.card{border-radius:14px;box-shadow:0 1px 4px rgba(16,40,50,.08)}.kpi{border-top:3px solid var(--brand)}.kpi:nth-child(3){border-top-color:var(--warm)}
+.sc{position:relative;height:112px;margin:6px 30px 4px}.rail{position:absolute;left:0;right:0;top:50px;height:12px;border-radius:6px;background:var(--track)}.band{position:absolute;top:0;bottom:0;border-radius:6px;background:var(--brand)}.band.o{opacity:.3}.band.n{opacity:.75}.tk{position:absolute;top:-3px;width:2px;height:18px;margin-left:-1px;background:var(--brand)}
+.coin{position:absolute;top:-11px;width:34px;height:34px;margin-left:-17px;border-radius:50%;background:var(--warm);color:var(--onwarm);font-weight:700;font-size:17px;display:grid;place-items:center;border:2px solid var(--card);box-shadow:0 2px 6px rgba(0,0,0,.3)}
+.you{position:absolute;top:-9px;width:2px;height:30px;margin-left:-1px;background:var(--ink);border-radius:2px;pointer-events:none}.you:after{content:"";position:absolute;top:-4px;left:-4px;width:10px;height:10px;border-radius:50%;background:var(--ink)}
+.lb{position:absolute;transform:translateX(-50%);text-align:center;font-size:12px;line-height:1.25;white-space:nowrap}.lb span{display:block;color:var(--mute)}.lb.up{top:0}.lb.dn{top:78px}
+.slide{margin-top:6px}.slide input{width:100%;accent-color:var(--brand)}.sr{font-size:13px;margin-top:2px}
+.pr{margin-bottom:14px}.pr .t{display:flex;justify-content:space-between;align-items:baseline;font-size:13px;margin-bottom:6px}.pr em{font-style:normal;font-size:12px;font-weight:700;background:var(--warm);color:var(--onwarm);border-radius:99px;padding:1px 8px;margin-left:6px}
+.pp{display:flex;align-items:flex-end;gap:2px;flex-wrap:wrap}.pi{position:relative;display:inline-block}.pi .g,.pi .f{position:absolute;left:0;top:0}.pi .g{opacity:.2}.pi .f{height:100%;overflow:hidden}.pi svg{display:block}
+h1,h2{letter-spacing:.013em;font-weight:700;color:var(--hd)}h1{font-size:28px}a{color:var(--hd)}a.tag{text-decoration:none}
+.seg button.on,.chips button.on,.tabs button.on{background:var(--warm);color:var(--onwarm)}
+.kick{color:var(--hd);font-weight:700;font-size:12px;letter-spacing:.013em;text-transform:uppercase;margin-bottom:4px}
+.mapw{max-width:340px;margin:8px auto 4px}.mapw svg{width:100%;height:auto;display:block}.land{fill:var(--brand2);stroke:var(--brand);stroke-width:1.5;stroke-linejoin:round}
+.pin{cursor:pointer;outline:none}.pin .c{fill:var(--warm);stroke:var(--card);stroke-width:3}.pin .h{fill:var(--brand);opacity:.25;transition:r .2s,opacity .2s}.pin.on .h{opacity:.45}.pin:focus-visible .h{opacity:.5}
+.pin text{font:700 13px Gilroy,Montserrat,system-ui,sans-serif;fill:var(--hd);paint-order:stroke;stroke:var(--card);stroke-width:3px}.mapnote{font-size:13px;text-align:center;margin:4px 0 8px;min-height:20px}
+.rb{display:grid;grid-template-columns:minmax(110px,38%) 1fr 40px;gap:8px;align-items:center;margin:0 0 9px;font-size:13px}.rb .tr{height:14px;border-radius:7px;background:var(--track);position:relative}.rb .tr i{position:absolute;left:0;top:0;bottom:0;border-radius:7px;background:var(--brand);transition:width .3s}.rb:hover .tr i{background:var(--warm)}.rb b{text-align:right}.rb .avg{position:absolute;top:-4px;width:2px;height:22px;background:var(--ink)}
+.st{display:flex;gap:22px;flex-wrap:wrap;margin:4px 0 8px}.st b{display:block;font-size:22px;line-height:1.2}.st span{font-size:12px;color:var(--mute)}
+.cw{position:relative}.cw svg{width:100%;height:auto;display:block;touch-action:pan-y}.tip{position:absolute;pointer-events:none;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:4px 9px;font-size:12px;box-shadow:0 2px 8px rgba(0,0,0,.2);white-space:nowrap;transform:translate(-50%,-125%)}
+.col{display:flex;flex-direction:column;gap:12px}.col .card{flex:1 1 auto}
+#heading{margin-bottom:16px}.kpi span strong{font-weight:700}
+</style>
+</head>
+<body>
+<main>
+<h1 id="heading"></h1>
+<div class="grid k" id="kpis"></div>
+<div class="grid two">
+<div class="card"><div class="head"><h2 id="wheading"></h2><div class="seg" id="unit"><button data-u="h" class="on">Hourly</button><button data-u="a">Annual (est.)</button></div></div><div id="wages"></div><div class="slide"><label for="sl" class="muted">Slide to explore a wage</label><input type="range" id="sl" min="15" max="40" step="0.25" value="21"><div class="sr" id="sr"></div></div><p class="muted" id="wnote"></p></div>
+<div class="card"><h2>Employment outlook</h2><div id="emp"></div>
+<h2 style="margin-top:16px"><span id="iy"></span> Michigan Healthcare Workforce Index</h2><div class="scale"><i id="rankpin"></i></div><div class="row muted"><span>#1 healthiest</span><span id="rankmax"></span></div><p style="margin:6px 0 0">Ranked <b id="ranktext"></b> professions.</p></div>
+</div>
+<div class="grid two">
+<div class="col"><div class="card"><h2 id="dheading"></h2><div class="chips" id="demo"><button data-d="sex" class="on">Sex</button><button data-d="race">Race/ethnicity</button></div><div id="demobars"></div><p class="muted" id="dnote"></p></div>
+<div class="card"><h2>Top posted job titles</h2><ol id="titles"></ol></div></div>
+<div class="card"><h2>Where the jobs are</h2><p style="margin-top:0"><span id="locationnote"></span></p><div class="mapw"><svg id="mi" viewBox="0 0 420 475" role="group" aria-label="Map of Michigan showing job posting hubs"><path class="land" d="M361.6,466.0L293.1,468.7L293.1,464.0L233.3,464.0L191.1,464.0L201.4,454.7L208.3,438.8L214.7,429.0L219.4,415.4L222.2,396.0L221.1,375.0L206.1,333.8L210.8,318.3L207.5,299.6L219.1,280.6L221.6,264.7L220.0,256.1L228.3,252.6L229.4,241.0L242.4,237.9L252.4,225.0L251.6,250.7L256.8,251.8L263.5,239.0L263.8,217.3L267.9,211.8L281.8,208.3L277.3,193.2L286.5,180.4L297.8,179.6L310.6,187.7L323.1,188.9L329.2,199.0L338.6,199.8L354.4,209.1L359.9,208.7L368.5,223.9L361.6,232.0L368.2,242.5L370.7,254.6L367.7,281.0L357.4,287.6L354.9,301.2L342.7,305.9L336.1,322.2L338.6,328.4L350.8,334.2L360.2,325.3L371.3,307.0L388.8,300.0L397.3,305.5L402.6,315.6L407.9,345.1L408.7,359.9L414.3,377.7L409.0,403.4L400.7,407.3L400.4,398.0L394.9,400.7L388.5,422.0L378.2,430.2L375.2,446.5L362.4,460.1L361.6,466.0ZM152.3,227.4L144.6,220.0L149.3,209.9L137.4,208.3L142.1,198.6L142.6,186.2L132.1,177.6L126.3,168.7L104.7,161.7L98.0,164.0L76.4,153.5L24.3,139.2L18.8,127.1L9.3,122.8L29.0,115.5L37.9,106.9L60.1,103.4L74.5,92.9L81.1,92.5L86.7,85.2L102.5,74.7L110.5,65.7L122.4,59.9L133.8,64.9L113.8,86.7L109.1,94.1L109.4,107.3L119.1,97.2L136.5,98.8L150.1,105.7L162.3,125.2L169.0,128.7L181.7,125.6L184.8,129.8L197.5,132.2L224.7,115.9L238.8,114.3L257.7,115.1L270.4,109.6L280.1,109.2L282.1,129.1L292.0,131.8L302.0,128.7L306.2,133.3L312.8,127.5L327.5,125.6L327.8,150.4L334.4,160.9L344.4,163.6L345.5,156.7L355.2,156.7L360.5,164.0L356.0,169.5L328.3,164.8L315.0,167.9L300.6,159.4L296.5,167.1L298.4,173.7L292.0,172.2L282.6,162.5L266.3,156.7L257.9,156.3L249.9,165.6L236.6,167.9L222.2,166.0L216.4,169.9L215.0,177.6L199.2,184.2L200.0,174.9L193.1,173.0L190.3,182.7L178.7,183.1L173.4,187.3L165.7,204.1L151.2,225.4L152.3,227.4ZM90.8,23.0L78.1,31.9L71.4,33.1L72.0,25.7L103.8,9.0L97.7,20.7L90.8,23.0Z"/><g id="pins"></g></svg><div class="mapnote" id="mn"></div></div><div class="chips" id="cities"></div></div>
+</div>
+<div class="grid"><div class="card"><h2>Job demand over time</h2><div class="chips" id="dy"></div><div class="st" id="ds"></div><div class="cw" id="dc"></div><p class="muted" id="dn"></p></div></div>
+<div class="grid">
+<div class="card"><h2 id="pathheading"></h2><div class="tabs" id="tabs"></div><div id="steps"></div><p class="muted"><span id="pathnote"></span></p></div>
+</div>
+<div class="grid two">
+<div class="card"><h2>Upskilling</h2><ul id="upskill"></ul><h2 style="margin-top:16px">Related occupations</h2><div id="related"></div></div>
+</div>
+<p class="muted" id="footer"></p>
+</main>
+<script>
+(async function(){
+const id=new URLSearchParams(location.search).get("occupation")||"counselors";
+try {
+if(!/^[a-z0-9-]+$/.test(id))throw Error("Invalid occupation");
+const response=await fetch("data/"+id+".json"); if(!response.ok)throw Error("Dataset not found"); const D=await response.json();
+const O=D.occupation, E=D.employment, I=D.workforceIndex, S=D.demographics.sex, W=D.wages, P=D.careerPathways;
+const esc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const safeUrl=v=>/^https?:\/\//i.test(v||"")?esc(v):"#";
+const ord=n=>n+([11,12,13].includes(n%100)?"th":({1:"st",2:"nd",3:"rd"}[n%10]||"th"));
+const growth=(E.growthPercent>=0?"+":"")+E.growthPercent+"%";
+
+const $=id=>document.getElementById(id),fm=n=>n.toLocaleString('en-US');
+const WG=[10,25,50,75,90].map(n=>[n===50?'Median':n+'th percentile',W.percentiles[n]]);
+document.title=D.title.replace(/^Michigan\s+/, ''); $('heading').textContent=document.title;
+$('wheading').textContent=D.dataYear+' hourly wages'; $('iy').textContent=I.year; $('rankpin').style.left='calc('+((I.rank-1)/Math.max(1,I.totalOccupations-1)*100)+'% - 2px)'; $('rankmax').textContent='#'+I.totalOccupations; $('ranktext').textContent=ord(I.rank)+' of '+I.totalOccupations; $('dheading').textContent='Who '+O.toLowerCase()+' are, '+D.dataYear; $('locationnote').textContent=D.jobLocations.note; $('pathheading').textContent=P.heading; $('pathnote').innerHTML='Tap a step to check it off. Confirm current requirements with <a href="'+safeUrl(P.referenceUrl)+'">'+esc(P.referenceName)+'</a>.'; $('upskill').innerHTML=D.upskilling.map(v=>'<li>'+(v.url?'<a href="'+safeUrl(v.url)+'">'+esc(v.name)+'</a>':esc(v.name))+' ('+esc(v.organization)+')</li>').join(''); $('related').innerHTML=D.relatedOccupations.map(v=>'<a class="tag" href="'+safeUrl(v.url)+'">'+esc(v.name)+'</a>').join(''); $('footer').textContent=D.footerNote;
+const E25=E.current,E35=E.projected,st={u:'h',d:'sex',t:0,r:'All'};
+$('kpis').innerHTML=[[fm(E25),esc(O)+' employed, <strong>'+E.currentYear+'</strong>'],[fm(E35),'Projected <strong>'+E.projectedYear+'</strong> ('+growth+')'],['$'+WG[2][1].toFixed(2)+'/hr','Median hourly wage'],['#'+I.rank+' of '+I.totalOccupations,I.year+' Workforce Index rank']].map(k=>`<div class="card kpi"><b>${k[0]}</b><span>${k[1]}</span></div>`).join('');
+const money=v=>st.u=='h'?'$'+v.toFixed(2)+'/hr':'$'+fm(Math.round(v*W.annualHours))+'/yr';
+const LO=Math.max(0,Math.floor(WG[0][1]/5)*5-5),HI=Math.ceil(WG[4][1]/5)*5+5,PC=[10,25,50,75,90],pp=v=>(v-LO)/(HI-LO)*100;
+$('sl').min=LO; $('sl').max=HI; $('sl').value=WG[2][1];
+function wages(){const lb=(i,c)=>`<div class="lb ${c}" style="left:${pp(WG[i][1])}%"><span>${WG[i][0].replace(' percentile','')}</span><b>${money(WG[i][1])}</b></div>`,a=pp(WG[0][1]),b=pp(WG[4][1]),c=pp(WG[1][1]),d=pp(WG[3][1]);
+$('wages').innerHTML=`<div class="sc"><div class="rail"><div class="band o" style="left:${a}%;width:${b-a}%"></div><div class="band n" style="left:${c}%;width:${d-c}%"></div>${[0,1,3,4].map(i=>`<i class="tk" style="left:${pp(WG[i][1])}%"></i>`).join('')}<div class="you" id="you"></div><div class="coin" style="left:${pp(WG[2][1])}%" title="Median ${money(WG[2][1])}">$</div></div>${lb(0,'dn')}${lb(1,'up')}${lb(2,'dn')}${lb(3,'up')}${lb(4,'dn')}</div>`;
+$('wnote').textContent='The $ marks the median. The darker band is the middle half of workers; the lighter band runs from the 10th to the 90th percentile.'+(st.u=='a'?' Annual figures assume 2,080 paid hours a year (40 hours × 52 weeks).':'');slide()}
+function slide(){const v=+$('sl').value,y=$('you'),P=WG.map((w,i)=>[w[1],PC[i]]);if(y)y.style.left=pp(v)+'%';let t;
+if(v<P[0][0])t='below the 10th percentile, so fewer than 10% of workers earn less';else if(v>P[4][0])t='above the 90th percentile, so more than 90% of workers earn less';else{let i=1;while(v>P[i][0])i++;const q=P[i-1],r=P[i];t='about '+Math.round(q[1]+(v-q[0])/(r[0]-q[0])*(r[1]-q[1]))+'% of workers earn less'}
+$('sr').innerHTML='<b>'+money(v)+'</b> · '+t+' (approximate)'}
+$('sl').oninput=slide;
+$('unit').onclick=e=>{const u=e.target.dataset.u;if(!u)return;st.u=u;[...$('unit').children].forEach(b=>b.classList.toggle('on',b.dataset.u==u));wages()};
+const PER=E.peoplePerIcon,man=(s,c,f)=>{const w=s*.75,sv=`<svg viewBox="0 0 24 32" width="${w}" height="${s}" fill="currentColor"><circle cx="12" cy="7" r="5"/><path d="M3 31v-9a9 9 0 0 1 18 0v9z"/></svg>`;return `<span class="pi" style="width:${w}px;height:${s}px;color:${c}"><span class="g">${sv}</span><span class="f" style="width:${f*100}%">${sv}</span></span>`};
+const prow=(n,s,c)=>{const x=n/PER,full=Math.floor(x),fr=x-full;return Array(full).fill(man(s,c,1)).join('')+(fr>=.1?man(s,c,fr):'')};
+$('emp').innerHTML=`<div class="pr"><div class="t"><span>${E.currentYear}</span><b>${fm(E25)} employed</b></div><div class="pp">${prow(E25,28,'var(--brand)')}</div></div><div class="pr"><div class="t"><span>${E.projectedYear} projected</span><b>${fm(E35)}<em>${growth}</em></b></div><div class="pp">${prow(E35,28,'var(--warm)')}</div></div><p class="muted" style="margin:0">Each person icon represents about ${fm(PER)} workers.</p>`;
+const DM={sex:{rows:[[esc(O),'Female',S.female,'Male',S.male],['All healthcare occupations','Female',S.healthcareFemale,'Male',S.healthcareMale]],note:S.note}};
+function demo(){if(st.d=='race')return race();const d=DM[st.d];$('demobars').innerHTML=d.rows.map(r=>`<div class="bar"><div class="t"><span>${r[0]}</span><span>${r[1]} <b>${r[2]}%</b> · ${r[3]} ${r[4]}%</span></div><div class="track"><i style="width:${r[2]}%;background:var(--brand)"></i><i style="width:${r[4]}%;background:var(--track)"></i></div></div>`).join('');$('dnote').textContent=d.note}
+$('demo').onclick=e=>{const d=e.target.dataset.d;if(!d)return;st.d=d;[...$('demo').children].forEach(b=>b.classList.toggle('on',b.dataset.d==d));demo()};
+$('titles').innerHTML=D.jobTitles.map(esc).map(t=>`<li>${t}</li>`).join('');
+const PATH=P.pathways.map(p=>[esc(p.name),p.steps.map(esc)]);
+const done={};
+function path(){$('tabs').innerHTML=PATH.map((p,i)=>`<button class="${i==st.t?'on':''}" data-t="${i}">${p[0]}</button>`).join('');
+$('steps').innerHTML=PATH[st.t][1].map((s,i)=>`<div class="step ${done[st.t+'-'+i]?'done':''}" data-s="${i}"><b>${i+1}</b><span>${s}</span></div>`).join('')}
+$('tabs').onclick=e=>{const t=e.target.dataset.t;if(t===undefined)return;st.t=+t;path()};
+$('steps').onclick=e=>{const s=e.target.closest('[data-s]');if(!s)return;const k=st.t+'-'+s.dataset.s;done[k]=!done[k];path()};
+const CT=D.jobLocations.cities.map(c=>[esc(c.name),c.x,c.y,c.labelOffsetX,c.labelOffsetY,c.textAnchor]);
+function map(){$('pins').innerHTML=CT.map(c=>`<g class="pin ${st.c==c[0]?'on':''}" data-c="${c[0]}" tabindex="0" role="button" aria-label="${c[0]}"><circle class="h" cx="${c[1]}" cy="${c[2]}" r="${st.c==c[0]?24:16}"/><circle class="c" cx="${c[1]}" cy="${c[2]}" r="8"/><text x="${c[1]+c[3]}" y="${c[2]+c[4]}" text-anchor="${c[5]}">${c[0]}</text></g>`).join('');
+$('cities').innerHTML=CT.map(c=>`<button class="${st.c==c[0]?'on':''}" data-c="${c[0]}">${c[0]}</button>`).join('');
+$('mn').innerHTML=st.c?`<b>${st.c}</b> is a highlighted job posting location.`:'Tap a city to highlight it.'}
+function pick(e){const t=e.target.closest('[data-c]');if(!t)return;st.c=st.c==t.dataset.c?null:t.dataset.c;map()}
+$('mi').onclick=pick;$('cities').onclick=pick;$('mi').onkeydown=e=>{if(e.key=='Enter'||e.key==' '){e.preventDefault();pick(e)}};
+const RACE=D.demographics.race.map(r=>[esc(r.name),r.percent,r.healthcareAverage]);
+function race(){$('demobars').innerHTML=RACE.map(r=>`<div class="rb"><span>${r[0]}</span><div class="tr"><i style="width:${r[1]}%"></i>${r[2]?`<em class="avg" style="left:${r[2]}%" title="Healthcare average ${r[2]}%"></em>`:''}</div><b>${r[1]}%</b></div>`).join('');
+$('dnote').textContent=D.demographics.raceNote}
+const DEM=D.jobDemand.monthlyPostings.map(([date,n])=>[date,n]);
+st.y='All';
+function dem(){if(!DEM.length){$('dn').textContent=D.jobDemand.note+' Monthly counts are not available in this dataset.';return;}const m=st.y=='All'?DEM:DEM.filter(a=>a[0].startsWith(st.y+'-')),n=m.length,W=640,H=300,L=42,R=14,T=16,B=42,x=i=>L+i*(W-L-R)/(Math.max(1,n-1)),top=Math.max(4,Math.ceil(Math.max(...m.map(a=>a[1]))/4/10)*40),y=v=>T+(top-v)/top*(H-T-B),vals=m.map(a=>a[1]),avg=Math.round(vals.reduce((a,b)=>a+b,0)/n),mx=Math.max(...vals),mn=Math.min(...vals);
+$('dy').innerHTML=['All',...new Set(DEM.map(a=>a[0].slice(0,4)))].map(v=>`<button class="${v==st.y?'on':''}" data-y="${v}">${v=='All'?'All months':v}</button>`).join('');
+$('ds').innerHTML=`<div><b>${avg}</b><span>Average unique postings a month</span></div><div><b>${mx}</b><span>Peak (${m[vals.indexOf(mx)][0]})</span></div><div><b>${mn}</b><span>Low (${m[vals.indexOf(mn)][0]})</span></div>`;
+let g='';[0,top/4,top/2,top*3/4,top].forEach(v=>g+=`<line x1="${L}" x2="${W-R}" y1="${y(v)}" y2="${y(v)}" stroke="var(--line)"/><text x="${L-6}" y="${y(v)+4}" text-anchor="end" font-size="11" fill="var(--mute)">${v}</text>`);
+const k=n>14?3:1;m.forEach((a,i)=>{if(i%k==0)g+=`<text x="${x(i)}" y="${H-22}" text-anchor="middle" font-size="10.5" fill="var(--mute)">${a[0]}</text>`});
+$('dc').innerHTML=`<svg id="dsv" viewBox="0 0 ${W} ${H}" role="img" aria-label="Line chart of unique counselor job postings each month, ${m[0][0]} to ${m[n-1][0]}">${g}<polyline fill="none" stroke="var(--brand)" stroke-width="2.5" stroke-linejoin="round" points="${m.map((a,i)=>x(i)+','+y(a[1])).join(' ')}"/>${m.map((a,i)=>`<circle cx="${x(i)}" cy="${y(a[1])}" r="${n>14?2.5:4}" fill="var(--brand)"/>`).join('')}<circle id="dh" r="6" fill="var(--warm)" stroke="var(--card)" stroke-width="2" style="display:none"/></svg><div class="tip" id="tp" hidden></div>`;
+const sv=$('dsv');sv.onpointermove=sv.onpointerdown=e=>{const r=sv.getBoundingClientRect(),i=Math.max(0,Math.min(n-1,Math.round(((e.clientX-r.left)/r.width*W-L)/((W-L-R)/Math.max(1,n-1))))),h=$('dh'),t=$('tp');h.style.display='';h.setAttribute('cx',x(i));h.setAttribute('cy',y(m[i][1]));t.hidden=false;t.textContent=m[i][0]+': '+m[i][1]+' unique postings';t.style.left=Math.min(86,Math.max(14,x(i)/W*100))+'%';t.style.top=(y(m[i][1])/H*100)+'%'};
+sv.onpointerleave=()=>{$('dh').style.display='none';$('tp').hidden=true};
+$('dn').textContent='Unique job postings each month, January 2022 to February 2025. Demand has stayed fairly consistent. Hover or touch the line to see each month.'}
+$('dy').onclick=e=>{const v=e.target.dataset.y;if(!v)return;st.y=v;dem()};
+wages();demo();if(PATH.length)path();map();dem();
+} catch(e){document.querySelector("main").textContent="Unable to load dashboard: "+e.message+". Use a local web server or Netlify.";console.error(e);}
+})();
+</script>
+</body>
+</html>
+
+

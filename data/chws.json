@@ -1,0 +1,128 @@
+
+{
+  "id": "chws",
+  "occupation": "Community Health Workers",
+  "title": "Michigan Community Health Workers: Workforce Dashboard",
+  "sourceUrl": "https://www.mhc.org/chws",
+  "dataYear": 2025,
+
+  "employment": {
+    "currentYear": 2025,
+    "current": 1710,
+    "projectedYear": 2035,
+    "projected": 1842,
+    "growthPercent": 8,
+    "peoplePerIcon": 200
+  },
+
+  "workforceIndex": {
+    "year": 2026,
+    "rank": 11,
+    "totalOccupations": 36
+  },
+
+  "wages": {
+    "unit": "hourly",
+    "annualHours": 2080,
+    "percentiles": {
+      "10": 17.59,
+      "25": 19.76,
+      "50": 22.70,
+      "75": 29.09,
+      "90": 36.70
+    }
+  },
+
+  "demographics": {
+    "sex": {
+      "female": 75,
+      "male": 25,
+      "healthcareFemale": 81,
+      "healthcareMale": 19,
+      "note": "Community Health Workers are 75% female and 25% male, 6 percentage points less female than the healthcare average."
+    },
+    "race": [
+      {
+        "name": "Black or African American",
+        "percent": 22,
+        "healthcareAverage": 17
+      }
+    ],
+    "raceNote": "22% of Community Health Workers are Black or African American, 5 percentage points above the healthcare average."
+  },
+
+  "jobTitles": [
+    "Community Health Workers",
+    "Bilingual Advocates",
+    "Community Workers",
+    "Community Resource Coordinators",
+    "Peer Recovery Coaches",
+    "Community Health Navigators",
+    "Directors of Behavioral Health",
+    "Corps Members",
+    "Outreach Specialists",
+    "Health Navigators"
+  ],
+
+  "jobLocations": {
+    "note": "The majority of job postings for Community Health Workers can be found in the southern half of Michigan, with the most unique postings in Detroit.",
+    "cities": [
+      {
+        "name": "Detroit",
+        "x": 382.3,
+        "y": 423.4,
+        "labelOffsetX": 0,
+        "labelOffsetY": 28,
+        "textAnchor": "middle"
+      }
+    ]
+  },
+
+  "jobDemand": {
+    "note": "Since April 2022, job demand for Community Health Workers has remained fairly consistent.",
+    "monthlyPostings": []
+  },
+
+  "careerPathways": {
+    "heading": "Career pathway in Michigan",
+    "referenceName": "Michigan Community Health Workers Alliance",
+    "referenceUrl": "https://michwa.org/",
+    "pathways": [
+      {
+        "name": "Community Health Worker",
+        "steps": [
+          "Certification is not required to work as a Community Health Worker in Michigan."
+        ]
+      },
+      {
+        "name": "Medicaid Reimbursement Eligibility",
+        "steps": [
+          "Complete an approved Community Health Worker training program.",
+          "Register with the Michigan Medicaid CHW Registry.",
+          "Enroll in the Community Health Automated Medicaid Processing System (CHAMPS)."
+        ]
+      }
+    ]
+  },
+
+  "upskilling": [
+    {
+      "name": "Behavioral Health Micro-credential",
+      "organization": "Available through some Community Health Worker training programs",
+      "url": null
+    }
+  ],
+
+  "relatedOccupations": [
+    {
+      "name": "Counselors",
+      "url": "https://www.mhc.org/counselors"
+    },
+    {
+      "name": "Social Workers",
+      "url": "https://www.mhc.org/social-workers"
+    }
+  ],
+
+  "footerNote": "Source: Lightcast data published by Michigan Health Council. Annual wages are estimates: hourly wage × 2,080 hours."
+}
